@@ -38,7 +38,22 @@ The workflow runs automatically:
 - **Schedule**: Daily at 14:00 UTC
 - **Manual**: Via `workflow_dispatch` trigger
 
+## Template synchronization
+
+Shared workflows are synchronized from the latest stable SemVer tag of
+`disafronov/update_lists-template` by the `Sync repository from template`
+workflow. Consumer-specific files such as `patterns.list` are not managed by
+the synchronization.
+
+Synchronization configuration:
+
+- `template.repo` - source template repository
+- `repos.list` - target repositories
+- `include.list` - paths to synchronize from the template
+- `delete.list` - legacy paths to remove after migration
+
 ## Files
 
 - `patterns.list` - Configuration file with repository patterns
 - `.github/workflows/refresh-repos-list.yml` - GitHub Action workflow
+- `.github/workflows/sync-from-template.yml` - Template synchronization workflow
